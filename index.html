@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EriusCalrissian · DNS Terminal</title>
+  <meta name="description" content="Open-source DNS tooling and blocklists by EriusCalrissian: bypass blocklist, deduplicated AdGuard Home list, and a multi-protocol DNS latency benchmark.">
+  <meta name="theme-color" content="#0a0700">
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link href="https://fonts.bunny.net/css?family=pt-serif:700|pt-mono:400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0700'/><rect x='18' y='62' width='40' height='12' fill='%23ffb000'/></svg>">
+</head>
+<body>
+  <div class="fx grain" aria-hidden="true"></div>
+  <div class="fx scan" aria-hidden="true"></div>
+  <div class="fx roll" aria-hidden="true"></div>
+  <div class="fx vignette" aria-hidden="true"></div>
+
+  <div class="screen">
+    <div class="statusbar">
+      <span>ЭВМ-03 // DNS TERMINAL</span>
+      <span>СЕТЬ: <b>OK</b></span>
+      <span class="hide-sm">МОДУЛЕЙ: 3</span>
+    </div>
+
+    <header class="hero">
+      <pre class="boot" aria-hidden="true">ЗАГРУЗКА СИСТЕМЫ ......... OK
+PROBING RESOLVERS ......... OK
+FILTER MODULES LOADED ..... 3
+ДОСТУП РАЗРЕШЁН<span class="cursor">█</span></pre>
+
+      <h1 class="title">ERIUS<br>CALRISSIAN</h1>
+      <p class="subtitle">DNS tooling and blocklists for AdGuard Home and privacy-minded networks.</p>
+
+      <nav class="modules" aria-label="Projects">
+        <a href="#obj1"><span class="mod-id">МОДУЛЬ·01</span><span class="mod-name">BYPASS<br>BLOCKLIST</span><span class="mod-state"><i></i>АКТИВЕН</span></a>
+        <a href="#obj2"><span class="mod-id">МОДУЛЬ·02</span><span class="mod-name">BLOCKLIST<br>DEDUPE</span><span class="mod-state"><i></i>АКТИВЕН</span></a>
+        <a href="#obj3"><span class="mod-id">МОДУЛЬ·03</span><span class="mod-name">LATENCY<br>BENCHMARK</span><span class="mod-state"><i></i>АКТИВЕН</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- 01 -->
+      <section class="object" id="obj1">
+        <div class="titlecard">
+          <p class="obj-no">ОБЪЕКТ 01 <span>/ OBJECT 01</span></p>
+          <h2>BYPASS,<br>BLOCKED.</h2>
+          <p class="obj-repo">complete-doh-vpn-proxy-bypass-blocklist</p>
+        </div>
+
+        <div class="body">
+          <p class="lead">
+            <a href="https://github.com/hagezi/dns-blocklists">HaGeZi's</a> DoH/VPN/Tor/Proxy Bypass lists, mirrored daily,
+            plus the one domain upstream leaves out: <code>dnsbunker.org</code>. That domain runs its own DoH resolver, so without it
+            anyone can still bypass your DNS. Upstream <a href="https://github.com/hagezi/dns-blocklists/issues/12316">declined to add it</a>
+            because HaGeZi hosts mirrors and tools on its subdomains.
+          </p>
+
+          <dl class="readout">
+            <div><dt>COMPLETE</dt><dd>16,422</dd></div>
+            <div><dt>ENCRYPTED DNS</dt><dd>3,631</dd></div>
+            <div><dt>TOP 1M</dt><dd>279</dd></div>
+            <div><dt>FORMATS</dt><dd>5</dd></div>
+          </dl>
+
+          <div class="cols">
+            <div>
+              <h3>Принцип работы <span>// how it works</span></h3>
+              <ol>
+                <li>A GitHub Action runs <code>scripts/sync.sh</code> daily at 06:17 UTC.</li>
+                <li>Downloads the upstream lists, keeping upstream file paths.</li>
+                <li>Appends <code>dnsbunker.org</code> in each format (Adblock, DNSMasq, Wildcard, RPZ), only if missing.</li>
+                <li>Rewrites the header with a <code>Source:</code> line crediting HaGeZi.</li>
+                <li>Commits only when list content actually changed.</li>
+              </ol>
+            </div>
+            <div>
+              <h3>Быстрый старт <span>// quick start</span></h3>
+              <p>Pick <em>one</em> list. Complete edition, Adblock format for AdGuard Home:</p>
+              <div class="code">
+                <pre><code>https://cdn.jsdelivr.net/gh/EriusCalrissian/complete-doh-vpn-proxy-bypass-blocklist@latest/adblock/doh-vpn-proxy-bypass.txt</code></pre>
+                <button class="copy" type="button">COPY</button>
+              </div>
+              <p class="warn"><b>ВНИМАНИЕ</b> Block outbound TCP/UDP 53 and 853 so clients can't skip your DNS server. Don't combine with lists hosted on <code>dnsbunker.org</code>; they'll stop updating.</p>
+            </div>
+          </div>
+
+          <footer class="meta">
+            <span>SHELL</span><span>GPL-3.0</span><span>DAILY SYNC</span>
+            <a class="open" href="https://github.com/EriusCalrissian/complete-doh-vpn-proxy-bypass-blocklist">[ OPEN REPOSITORY ]</a>
+          </footer>
+        </div>
+      </section>
+
+      <!-- 02 -->
+      <section class="object" id="obj2">
+        <div class="titlecard">
+          <p class="obj-no">ОБЪЕКТ 02 <span>/ OBJECT 02</span></p>
+          <h2>DUPLICATES,<br>REMOVED.</h2>
+          <p class="obj-repo">BlocklistDedupe</p>
+        </div>
+
+        <div class="body">
+          <p class="lead">
+            One deduplicated DNS blocklist for AdGuard Home, merged daily from 15 well-known lists. Many popular lists overlap heavily;
+            merging them with <a href="https://github.com/AdguardTeam/HostlistCompiler">HostlistCompiler</a> removes duplicates and
+            redundant subdomain rules, so AdGuard Home loads fewer rules with the same coverage.
+          </p>
+
+          <div class="gauge">
+            <div class="gauge-head"><span>REDUNDANCY ELIMINATED</span><b>25.7%</b></div>
+            <div class="gauge-bar"><i style="--v:25.7%"></i></div>
+            <div class="gauge-foot"><span>868,169 SOURCE RULES</span><span>645,159 MERGED</span><span>−223,010</span></div>
+          </div>
+
+          <div class="cols">
+            <div>
+              <h3>Принцип работы <span>// how it works</span></h3>
+              <ul>
+                <li><b>Sources:</b> oisd big, HaGeZi Multi PRO, Threat Intelligence Feeds, native device trackers, Stalkerware Indicators, DandelionSprout Anti-Malware and more.</li>
+                <li><b>When:</b> daily at 06:00 UTC, on config changes, or manually.</li>
+                <li><b>Safety:</b> if fewer than 1,000 rules compile, the build fails and the previous list stays.</li>
+                <li><b>Commit:</b> only when the rules change; stats refresh automatically.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Быстрый старт <span>// quick start</span></h3>
+              <p>AdGuard Home → Filters → DNS blocklists → Add a custom list:</p>
+              <div class="code">
+                <pre><code>https://raw.githubusercontent.com/EriusCalrissian/BlocklistDedupe/main/dist/blocklist-main.txt</code></pre>
+                <button class="copy" type="button">COPY</button>
+              </div>
+              <p>Then remove any of the source lists you already use individually. They're all included.</p>
+            </div>
+          </div>
+
+          <footer class="meta">
+            <span>PYTHON</span><span>GPL-3.0</span><span>DAILY BUILD</span>
+            <a class="open" href="https://github.com/EriusCalrissian/BlocklistDedupe">[ OPEN REPOSITORY ]</a>
+          </footer>
+        </div>
+      </section>
+
+      <!-- 03 -->
+      <section class="object" id="obj3">
+        <div class="titlecard">
+          <p class="obj-no">ОБЪЕКТ 03 <span>/ OBJECT 03</span></p>
+          <h2>LATENCY,<br>MEASURED.</h2>
+          <p class="obj-repo">DNSLatencyBenchmark</p>
+        </div>
+
+        <div class="body">
+          <p class="lead">
+            Measures DNS resolver latency over UDP, DoT, DoH, DoQ and DoH3 from your own network, and can optionally write the
+            fastest servers into AdGuard Home. Real numbers from your own connection instead of the numbers providers advertise.
+          </p>
+
+          <ul class="protos" aria-label="Protocols">
+            <li>UDP</li><li>DoT</li><li>DoH</li><li>DoQ</li><li>DoH3</li>
+          </ul>
+
+          <div class="cols">
+            <div>
+              <h3>Принцип работы <span>// how it works</span></h3>
+              <ul>
+                <li>One reused session per endpoint, like a long-lived DNS client. Handshakes are not timed.</li>
+                <li>Untimed warm-up queries, then every name in <code>domains.txt</code> is timed.</li>
+                <li>Endpoints are probed in random order against a pinned IP.</li>
+                <li>Reports median, mean, p95 and success rate, plus best per protocol and per provider.</li>
+                <li>Optional export fills <code>upstream_dns</code>, <code>fallback_dns</code> and <code>bootstrap_dns</code> in <code>AdGuardHome.yaml</code>, with an automatic backup.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Быстрый старт <span>// quick start</span></h3>
+              <p>Python 3.11+ with <a href="https://docs.astral.sh/uv/">uv</a>:</p>
+              <div class="code">
+                <pre><code>git clone https://github.com/EriusCalrissian/DNSLatencyBenchmark
+cd DNSLatencyBenchmark
+uv run python dnslatencybenchmark.py</code></pre>
+                <button class="copy" type="button">COPY</button>
+              </div>
+              <p>Or skip the menu: <code>--run</code>, <code>--show-only --top 15 --proto dot doq</code>, <code>--export-csv</code>, <code>--export-adguard</code>.</p>
+            </div>
+          </div>
+
+          <footer class="meta">
+            <span>PYTHON</span><span>GPL-3.0</span><span>CLI</span>
+            <a class="open" href="https://github.com/EriusCalrissian/DNSLatencyBenchmark">[ OPEN REPOSITORY ]</a>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <footer class="end">
+      <p class="end-word">КОНЕЦ</p>
+      <p>Stats from each repository's README, refreshed there daily · <a href="https://github.com/EriusCalrissian">github.com/EriusCalrissian</a></p>
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('.copy').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const text = btn.previousElementSibling.innerText.trim();
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.textContent = 'OK';
+        } catch {
+          btn.textContent = 'ERR';
+        }
+        setTimeout(() => (btn.textContent = 'COPY'), 1500);
+      });
+    });
+  </script>
+</body>
+</html>
