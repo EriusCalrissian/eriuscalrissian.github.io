@@ -128,13 +128,13 @@ code { font-family: var(--mono); color: var(--hi); }
 .title {
   margin: 0;
   font-family: var(--serif);
-  font-size: clamp(3.2rem, 12vw, 8.5rem);
-  line-height: 0.9;
-  letter-spacing: -0.01em;
+  font-size: clamp(2.2rem, 6.5vw, 4.25rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
   color: var(--hi);
-  transform: scaleY(1.3);
+  transform: scaleY(1.2);
   transform-origin: left top;
-  margin-bottom: calc(0.54em + 2rem);
+  margin-bottom: calc(0.4em + 1.5rem);
 }
 
 .subtitle {
@@ -162,7 +162,7 @@ code { font-family: var(--mono); color: var(--hi); }
 .modules a:hover i { background: var(--bg); box-shadow: none; }
 
 .mod-id { font-size: 0.75rem; letter-spacing: 0.2em; opacity: 0.7; }
-.mod-name { font-family: var(--serif); font-size: 1.35rem; line-height: 1.1; }
+.mod-name { font-family: var(--serif); font-size: 1.1rem; line-height: 1.2; letter-spacing: 0.03em; }
 .mod-state { font-size: 0.75rem; letter-spacing: 0.2em; }
 .mod-state i {
   display: inline-block;
@@ -191,15 +191,14 @@ code { font-family: var(--mono); color: var(--hi); }
   font-size: 0.8rem;
   letter-spacing: 0.25em;
 }
-.obj-no span { color: var(--mid); }
-
 .titlecard h2 {
-  margin: 0 0 calc(0.57em + 1.5rem);
+  margin: 0 0 calc(0.4em + 1.25rem);
   font-family: var(--serif);
-  font-size: clamp(2.8rem, 9vw, 6.5rem);
-  line-height: 0.95;
+  font-size: clamp(1.6rem, 4.2vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: 0.02em;
   color: var(--hi);
-  transform: scaleY(1.3);
+  transform: scaleY(1.2);
   transform-origin: left top;
 }
 
@@ -224,13 +223,6 @@ h3 {
   font: 1.15rem var(--serif);
   color: var(--hi);
 }
-h3 span {
-  font: 0.75rem var(--mono);
-  letter-spacing: 0.15em;
-  color: var(--mid);
-  text-transform: uppercase;
-}
-
 .cols {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -386,12 +378,13 @@ h3 span {
   border-top: 1px solid var(--dim);
 }
 .end-word {
-  margin: 0 0 calc(0.3em + 2rem);
+  margin: 0 0 calc(0.2em + 1.5rem);
   font-family: var(--serif);
-  font-size: 3.5rem;
+  font-size: clamp(1.3rem, 3.5vw, 1.8rem);
   line-height: 1;
+  letter-spacing: 0.04em;
   color: var(--hi);
-  transform: scaleY(1.3);
+  transform: scaleY(1.2);
 }
 
 /* ---------- responsive / motion ---------- */
